@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this archive."
+title: "Sensor-based occupational heat exposure in U.S. counties with planned data-center construction: code and county-level data"
+authors:
+  - family-names: Martin
+    given-names: David G.
+    affiliation: Perry Weather
+  - family-names: Antonios
+    given-names: Imad
+    affiliation: Southern Connecticut State University
+  - family-names: Eason
+    given-names: Christianne M.
+    affiliation: Korey Stringer Institute, University of Connecticut
+  - family-names: Morrissey
+    given-names: Margaret C.
+    affiliation: Providence College
+version: "1.0.0"
+date-released: "2026-12-18"
+license: MIT
+doi: "10.5281/zenodo.XXXXXXX"   # fill in after Zenodo assigns the DOI
