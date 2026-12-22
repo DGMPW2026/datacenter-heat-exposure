@@ -18,7 +18,7 @@ Archived version: https://doi.org/10.5281/zenodo.XXXXXXX (fill in after release)
 
 | Folder | Contents |
 |---|---|
-| `code/` | All R and Python scripts used for the analysis, figures and tables (scripts 00–12 and `run_all.R`). |
+| `code/` | All R and Python scripts used for the analysis, figures and tables (scripts 00–13 and `run_all.R`). |
 | `data/county_heat_exposure_2025.csv` | County-level heat-exposure aggregates from Perry Weather sensors for the 120 analyzed counties (April–October 2025). |
 
 ## What is not here, and why
@@ -79,6 +79,7 @@ Run the scripts in numerical order, or source `code/run_all.R` from the project 
 | `10_shkembi_decomposition.R` | Decomposition of the ratio to Shkembi et al. (Table 5) | `shkembi_decomposition_*.csv` |
 | `11_burden_scenarios.R` | Burden scenario ranges (Table 6) | `burden_scenarios_*.csv` |
 | `12_acclimatized_threshold.R` | Acclimatized limit (82.4°F), timing of the daily maximum, same-day agreement of the WBGT and heat-index triggers (Cohen's κ) | `acclimatized_threshold_*.csv`, `daily_max_timing_*.csv`, `wbgt_hi_same_day_agreement.csv` |
+| `13_spearman_ci.R` | 95% confidence intervals (Fisher z) for the main Spearman correlations | `spearman_ci.csv` |
 | `run_all.R` | Runs the R scripts in order (09b is run separately in Python) | — |
 
 Input files expected in `data/` (not included; see above): `withOctober.csv.zip` (sensor export), `PivotLatLng.csv` (sensor locations), `data_centers_by_county.csv` (Cleanview export) and `shkembi_soc47_county_year.csv` (Shkembi et al. county rates).
