@@ -12,7 +12,7 @@ scripts <- c(
   "01_setup.R",                    # packages + session info
   "02_clean_data.R",               # daily max 1-hour WBGT / HI, Apr-Oct 2025, cleaning
   "03_spatial_join.R",             # sensors -> counties; county sensor mean (July)
-  "03b_methodA_aggregation.R",     # county day max (July), Table 1 upper bound
+  "03b_daymax_aggregation.R",     # county day max (July), Table 1 upper bound
   "04_data_centers_and_burden.R",  # days >= threshold, workforce, burden, Table 3, Shkembi benchmark
   "05_maps_and_figures.R",         # Figures 1-6 (sources 05b and 05c)
   "06_publication_tables.R",       # Tables 1-2
