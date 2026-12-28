@@ -100,7 +100,7 @@ message("Paired sensor-day check vs script 04 (days >= 77 F): max abs difference
 # ---- 3. County comparison table ----
 cmp <- master_table %>%
   select(GEOID, NAME, STATE_NAME, planned_capacity_mw, avg_concurrent_workers,
-         sensor_days_ge_77 = days_ge_77_wbgt, sensor_july_mean = wbgt_methodB_avg,
+         sensor_days_ge_77 = days_ge_77_wbgt, sensor_july_mean = wbgt_sensormean_avg,
          observed_burden_2025_WBGT) %>%
   left_join(primary, by = "GEOID") %>% left_join(primary_july, by = "GEOID") %>%
   left_join(paired_days, by = "GEOID") %>% left_join(paired_july, by = "GEOID") %>%
