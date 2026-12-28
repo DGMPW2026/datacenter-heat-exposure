@@ -4,6 +4,8 @@ Code and county-level data for:
 
 > Martin DG, Antonios I, Eason CM, Morrissey MC. Sensor-based occupational heat exposure in U.S. counties with planned data-center construction: county-level analysis and estimated worker-exposure burden. *Frontiers in Environmental Health* (under review).
 
+Archived version (v1.0.0): https://doi.org/10.5281/zenodo.25727176
+
 ## Methods in brief
 
 - **Exposure metric.** For each Perry Weather sensor, the daily maximum of the 1-hour rolling mean of WBGT and heat index (from 5-minute observations), April–October 2025. WBGT is calculated on the device from measured air temperature, humidity, wind and black-globe temperature (natural wet bulb from RCC WP-25-001 Equation 8; 90-mm globe converted to the 150-mm standard with ISO 7243).
