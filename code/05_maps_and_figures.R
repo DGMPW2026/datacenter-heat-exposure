@@ -10,10 +10,10 @@
 #   Extra    - Monthly heatmap of the top 25 counties (05c; not in the paper)
 #
 # County aggregation (see Methods):
-#   County sensor mean ("Method B" in file/variable names): average across
+#   County sensor mean ("sensormean" in variable names): average across
 #     in-county sensors. Used for every map, the monthly bar charts, Tables 1-2
 #     day counts and the burden calculation (script 04).
-#   County day max ("Method A"): highest in-county sensor each day. Reported
+#   County day max ("daymax" in file and variable names): highest in-county sensor each day. Reported
 #     only as an upper-bound column in Table 1 (rises with sensor count).
 #
 # WBGT bands: unacclimatized limits for continuous work, which agree between
@@ -43,13 +43,13 @@ MAP_CRS              <- 5070
 
 # ---- 1. Load data ----
 counties_sf     <- readRDS(here("outputs", "counties_sf.rds"))
-heat_methodA    <- readRDS(here("outputs", "heat_per_county_july_methodA.rds"))
-# Maps use the county sensor mean (methodB); the county day max (methodA) rises
+heat_daymax    <- readRDS(here("outputs", "heat_per_county_july_daymax.rds"))
+# Maps use the county sensor mean (sensormean); the county day max (daymax) rises
 # with the number of in-county sensors.
-heat_methodB    <- readRDS(here("outputs", "heat_per_county_july.rds"))
-wbgt_methodB    <- readRDS(here("outputs", "wbgt_per_county_july.rds"))
-wbgt_methodA    <- readRDS(here("outputs", "wbgt_per_county_july_methodA.rds"))
-heat_monthly    <- readRDS(here("outputs", "heat_per_county_monthly_methodA.rds"))
+heat_sensormean    <- readRDS(here("outputs", "heat_per_county_july.rds"))
+wbgt_sensormean    <- readRDS(here("outputs", "wbgt_per_county_july.rds"))
+wbgt_daymax    <- readRDS(here("outputs", "wbgt_per_county_july_daymax.rds"))
+heat_monthly    <- readRDS(here("outputs", "heat_per_county_monthly_daymax.rds"))
 master_table    <- readRDS(here("outputs", "master_table.rds"))
 heat_clean      <- readRDS(here("outputs", "heat_clean.rds"))
 wbgt_clean      <- readRDS(here("outputs", "wbgt_clean.rds"))
@@ -177,7 +177,7 @@ JULY_COLORS <- setNames(c("#ffffcc", "#ffeda0", "#fed976", "#feb24c", "#fd8d3c",
                         c(JULY_LABELS, JULY_NO))
 
 july_polys <- counties_sf %>%
-  left_join(wbgt_methodB %>% select(GEOID, avg_july_max_wbgt), by = "GEOID") %>%
+  left_join(wbgt_sensormean %>% select(GEOID, avg_july_max_wbgt), by = "GEOID") %>%
   mutate(july_bin = as.character(cut(avg_july_max_wbgt, JULY_BREAKS, labels = JULY_LABELS, right = FALSE)),
          july_bin = factor(coalesce(july_bin, JULY_NO), levels = c(JULY_LABELS, JULY_NO)))
 
