@@ -9,8 +9,8 @@
 #          columns: section, statistic, value
 #
 # Conventions (same as scripts 04-06):
-#   county sensor mean ("methodB") = average across in-county sensors
-#   county day max     ("methodA") = highest in-county sensor each day
+#   county sensor mean ("sensormean") = average across in-county sensors
+#   county day max     ("daymax") = highest in-county sensor each day
 #   days at or above threshold use the month-by-month rule in script 04
 # ============================================================
 
@@ -105,8 +105,8 @@ add("Heat", "Top-25 counties with > 140 HI days >= 80F", sum(top$days_ge_80_hi >
 
 # Limitations: county day max minus county sensor mean (July), by in-county sensor count
 gaps <- master_table %>%
-  transmute(hi_gap = hi_methodA_avg - hi_methodB_avg, n_hi = n_sensors_hi,
-            wbgt_gap = wbgt_methodA_avg - wbgt_methodB_avg, n_wbgt = n_sensors_wbgt) %>%
+  transmute(hi_gap = hi_daymax_avg - hi_sensormean_avg, n_hi = n_sensors_hi,
+            wbgt_gap = wbgt_daymax_avg - wbgt_sensormean_avg, n_wbgt = n_sensors_wbgt) %>%
   mutate(bin = cut(n_hi, c(0, 1, 3, 9, Inf), labels = c("1", "2-3", "4-9", "10+")))
 for (b in levels(gaps$bin)) {
   g <- gaps %>% filter(bin == b)
@@ -158,7 +158,7 @@ for (st in c("Texas", "Virginia")) {
   add("Top 25", paste0(st, ": planned MW in top 25"), round(sum(s$planned_capacity_mw)))
   add("Top 25", paste0(st, ": median WBGT days, top-25 counties"), r1(median(s$days_ge_77_wbgt)))
   add("Top 25", paste0(st, ": July mean daily-max HI range, county sensor mean (F)"),
-      paste0(r1(min(s$hi_methodB_avg)), "-", r1(max(s$hi_methodB_avg))))
+      paste0(r1(min(s$hi_sensormean_avg)), "-", r1(max(s$hi_sensormean_avg))))
 }
 
 lg <- ranked %>% slice_max(planned_capacity_mw, n = 1)
