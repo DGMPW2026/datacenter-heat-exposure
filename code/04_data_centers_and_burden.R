@@ -53,10 +53,10 @@ counties_sf  <- readRDS(here("outputs", "counties_sf.rds"))
 heat_clean   <- readRDS(here("outputs", "heat_clean.rds"))
 wbgt_clean   <- readRDS(here("outputs", "wbgt_clean.rds"))
 
-heat_methodA <- readRDS(here("outputs", "heat_per_county_july_methodA.rds"))
-heat_methodB <- readRDS(here("outputs", "heat_per_county_july.rds"))
-wbgt_methodA <- readRDS(here("outputs", "wbgt_per_county_july_methodA.rds"))
-wbgt_methodB <- readRDS(here("outputs", "wbgt_per_county_july.rds"))
+heat_daymax <- readRDS(here("outputs", "heat_per_county_july_daymax.rds"))
+heat_sensormean <- readRDS(here("outputs", "heat_per_county_july.rds"))
+wbgt_daymax <- readRDS(here("outputs", "wbgt_per_county_july_daymax.rds"))
+wbgt_sensormean <- readRDS(here("outputs", "wbgt_per_county_july.rds"))
 
 message("Loaded county and per-sensor data.")
 
@@ -202,23 +202,23 @@ data_centers_by_county <- data_centers_geo %>%
   )
 
 # ---- 7. Build the master county-level burden table ----
-# methodA = county day max; methodB = county sensor mean (July means, Table 1)
-master_table <- heat_methodA %>%
+# daymax = county day max; sensormean = county sensor mean (July means, Table 1)
+master_table <- heat_daymax %>%
   select(GEOID, NAME, STATE_NAME,
-         hi_methodA_avg = avg_july_max_hi,
-         hi_methodA_max = max_july_hi) %>%
+         hi_daymax_avg = avg_july_max_hi,
+         hi_daymax_max = max_july_hi) %>%
   left_join(
-    heat_methodB %>% select(GEOID, hi_methodB_avg = avg_july_max_hi),
+    heat_sensormean %>% select(GEOID, hi_sensormean_avg = avg_july_max_hi),
     by = "GEOID"
   ) %>%
   left_join(
-    wbgt_methodA %>% select(GEOID,
-                            wbgt_methodA_avg = avg_july_max_wbgt,
-                            wbgt_methodA_max = max_july_wbgt),
+    wbgt_daymax %>% select(GEOID,
+                            wbgt_daymax_avg = avg_july_max_wbgt,
+                            wbgt_daymax_max = max_july_wbgt),
     by = "GEOID"
   ) %>%
   left_join(
-    wbgt_methodB %>% select(GEOID, wbgt_methodB_avg = avg_july_max_wbgt),
+    wbgt_sensormean %>% select(GEOID, wbgt_sensormean_avg = avg_july_max_wbgt),
     by = "GEOID"
   ) %>%
   inner_join(data_centers_by_county, by = "GEOID") %>%
@@ -286,10 +286,10 @@ table1 <- master_table %>%
   select(
     County                       = NAME,
     State                        = STATE_NAME,
-    HI_CountyDayMax_avg_July     = hi_methodA_avg,
-    HI_CountySensorMean_avg_July = hi_methodB_avg,
-    WBGT_CountyDayMax_avg_July   = wbgt_methodA_avg,
-    WBGT_CountySensorMean_avg_July = wbgt_methodB_avg,
+    HI_CountyDayMax_avg_July     = hi_daymax_avg,
+    HI_CountySensorMean_avg_July = hi_sensormean_avg,
+    WBGT_CountyDayMax_avg_July   = wbgt_daymax_avg,
+    WBGT_CountySensorMean_avg_July = wbgt_sensormean_avg,
     Planned_MW                   = planned_capacity_mw,
     Operating_MW                 = operating_capacity_mw,
     Days_HI_ge_80                = days_ge_80_hi,
@@ -359,7 +359,7 @@ heat_by_capacity <- master_table %>%
             max_planned_mw         = max(planned_capacity_mw),
             median_wbgt_days_ge77  = median(days_ge_77_wbgt),
             median_hi_days_ge80    = median(days_ge_80_hi),
-            median_july_wbgt_B     = median(wbgt_methodB_avg),
+            median_july_wbgt_B     = median(wbgt_sensormean_avg),
             .groups = "drop")
 
 sp <- function(x, y, label) {
@@ -370,7 +370,7 @@ capacity_correlations <- bind_rows(
   tibble(test = "Counties analyzed", estimate = nrow(master_table), p_value = NA_real_),
   sp(master_table$days_ge_77_wbgt, master_table$planned_capacity_mw, "Spearman rho: WBGT days >= 77F vs planned MW"),
   sp(master_table$days_ge_80_hi,   master_table$planned_capacity_mw, "Spearman rho: HI days >= 80F vs planned MW"),
-  sp(master_table$wbgt_methodB_avg, master_table$planned_capacity_mw, "Spearman rho: July mean daily-max WBGT (county sensor mean) vs planned MW"),
+  sp(master_table$wbgt_sensormean_avg, master_table$planned_capacity_mw, "Spearman rho: July mean daily-max WBGT (county sensor mean) vs planned MW"),
   sp(master_table$observed_burden_2025_WBGT, master_table$planned_capacity_mw, "Spearman rho: WBGT burden vs planned MW"),
   sp(master_table$observed_burden_2025_WBGT, master_table$days_ge_77_wbgt, "Spearman rho: WBGT burden vs WBGT days >= 77F"),
   tibble(test = "Median WBGT days >= 77F (all analyzed counties)", estimate = median(master_table$days_ge_77_wbgt), p_value = NA_real_),
@@ -411,7 +411,7 @@ message("\n== TOP 10 BY OBSERVED WBGT-BASED BURDEN ==")
 master_table %>%
   head(10) %>%
   select(NAME, STATE_NAME,
-         hi_methodA_avg, wbgt_methodA_avg,
+         hi_daymax_avg, wbgt_daymax_avg,
          planned_capacity_mw,
          days_ge_80_hi, days_ge_77_wbgt,
          observed_burden_2025_HI,
