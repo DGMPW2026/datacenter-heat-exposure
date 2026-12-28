@@ -8,8 +8,8 @@
 # Both tables share the same top-25 ordering (by sensor-observed
 # WBGT-based burden) so readers can cross-reference row-by-row.
 # Counties are ranked by sensor-observed WBGT-based burden
-#   (observed_burden_2025_WBGT). In master_table, "methodA" = county day max
-#   and "methodB" = county sensor mean.
+#   (observed_burden_2025_WBGT). In master_table, "daymax" = county day max
+#   and "sensormean" = county sensor mean.
 #
 # Outputs:
 #   outputs/tables/table1_heat_and_construction.csv
@@ -44,10 +44,10 @@ table1_heat_and_construction <- ranked %>%
   select(
     `County`                        = county_state,
     `Sensors (n)`                   = n_sensors_hi,
-    `Avg HI, County Day Max (°F)`         = hi_methodA_avg,
-    `Avg HI, County Sensor Mean (°F)`         = hi_methodB_avg,
-    `Avg WBGT, County Day Max (°F)`       = wbgt_methodA_avg,
-    `Avg WBGT, County Sensor Mean (°F)`       = wbgt_methodB_avg,
+    `Avg HI, County Day Max (°F)`         = hi_daymax_avg,
+    `Avg HI, County Sensor Mean (°F)`         = hi_sensormean_avg,
+    `Avg WBGT, County Day Max (°F)`       = wbgt_daymax_avg,
+    `Avg WBGT, County Sensor Mean (°F)`       = wbgt_sensormean_avg,
     `Planned Data-Center Capacity (MW)` = planned_capacity_mw
   ) %>%
   mutate(
