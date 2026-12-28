@@ -67,7 +67,7 @@ Run the scripts in numerical order, or source `code/run_all.R` from the project 
 | `00_county_name_fixes.R` | Matches Cleanview county names to Census GEOIDs (sourced by 04 and 05) | — |
 | `01_setup.R` | Packages and session information | — |
 | `02_clean_data.R` | Loads the daily sensor export, converts to °F, removes implausible values, restricts to April–October | `wbgt_clean.rds`, `heat_clean.rds` |
-| `03_spatial_join.R`, `03b_methodA_aggregation.R` | Sensor-to-county join; county sensor mean and county day max (July) | county July summaries |
+| `03_spatial_join.R`, `03b_daymax_aggregation.R` | Sensor-to-county join; county sensor mean and county day max (July) | county July summaries |
 | `04_data_centers_and_burden.R` | Days at or above threshold, Cleanview join, workforce, burden, 5-minute sensitivity, Shkembi et al. benchmark | `master_table.rds`, Table 3 inputs |
 | `05_maps_and_figures.R` (+ `05b`, `05c`) | Figures 1–4 | `outputs/figures/` |
 | `06_publication_tables.R` | Tables 1 and 2 (Table 2 rounded; includes the 82.4°F columns from script 12) | `table1_*.csv`, `table2_*.csv` |
